@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100px;
+        background-color: #fff;
+        z-index: 1000;
+    }
+
+    header.scrolled {
+        height: 80px;
+        background-color: #f00;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+    }
+
+    nav ul li {
+        margin: 0 20px;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: #333;
+        font-size: 20px;
+    }
+
+    section {
+        height: 100vh;
+        background-color: #f5f5f5;
+    }
+
+    section h1 {
+        text-align: center;
+        padding-top: 100px;
+    }
+
+    .hello {
+        border-radius: 9999px;
+        background: sienna;
+        width: 100px;
+        height: 100px;
+        margin: 0 auto;
+    }
+
+    /* 기본 상태: 투명하고 아래에 살짝 내려가 있음 */
+    .animate-me {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease-out;
+        /* 부드러운 전환 효과 */
+
+        /* 박스 디자인 (예시) */
+        width: 200px;
+        height: 200px;
+        background-color: #3498db;
+        margin: 50px auto;
+    }
+
+    /* JS에 의해 .show 클래스가 추가되었을 때의 상태 */
+    .animate-me.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .content-item {
+        /* 1. 스크린 리더와 눈에서 모두 숨김 */
+        opacity: 0;
+        visibility: hidden;
+
+        /* 2. 레이아웃 배치를 위해 absolute 사용 (선택사항) */
+        position: absolute;
+
+        /* 3. 부드러운 전환 효과 (수치 계산이 가능한 속성들) */
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+        /* 살짝 올라오는 효과 추가 */
+    }
+
+    .content-item.active {
+        /* 1. 다시 나타남 */
+        opacity: 1;
+        visibility: visible;
+
+        /* 2. 원래 자리로 복귀 */
+        position: relative;
+        /* 상황에 따라 static이나 relative 사용 */
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        /* 구형 브라우저 대응 */
+        clip-path: inset(50%);
+        /* 현대적인 방식 */
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .sr-only.show {
+        position: static;
+        width: auto;
+        height: auto;
+        clip: auto;
+        clip-path: none;
+        overflow: visible;
+        white-space: normal;
+    }
+
+    .typing-container {
+        font-size: 2rem;
+        font-weight: bold;
+        font-family: 'Courier New', Courier, monospace;
+        /* 타이핑 효과엔 고정폭 글꼴이 제격입니다 */
+        display: flex;
+        align-items: center;
+        min-height: 3rem;
+        /* 글자가 없을 때도 높이를 유지해 레이아웃 붕괴 방지 */
+    }
+
+    .typing-text {
+        color: #333;
+    }
+
+    .cursor {
+        margin-left: 8px;
+        color: #3498db;
+        animation: blink 0.7s infinite;
+        opacity: 1;
+        transition: opacity 0.3s ease;
+        /* 사라질 때 부드럽게 */
+    }
+
+    /* 타이핑 완료 후 적용될 클래스 */
+    .cursor.hidden {
+        opacity: 0;
+        animation: none;
+        /* 애니메이션 중지하여 리소스 절약 */
+    }
+
+    @keyframes blink {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0;
+        }
+    }
+</style>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#section01">Home</a></li>
+                <li><a href="#section02">About</a></li>
+                <li><a href="#section03">Services</a></li>
+                <li><a href="#section04">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="section01">
+            <h1>section01</h1>
+        </section>
+        <section id="section02">
+            <h1>section02</h1>
+            <div class="animate-me hello">
+                안녕
+            </div>
+        </section>
+        <section id="section03">
+            <h1>section03</h1>
+        </section>
+        <section id="section04">
+            <h1>section04</h1>
+            <section style="height: 100vh;"> 스크롤을 아래로 내려보세요! </section>
+
+            <div class="animate-me box">첫 번째 상자</div>
+            <div class="animate-me box">두 번째 상자</div>
+            <div class="animate-me box">세 번째 상자</div>
+
+            <section style="height: 100vh;"></section>
+            <div class="tab-container">
+                <div class="tab-item active">탭 1</div>
+                <div class="tab-item">탭 2</div>
+                <div class="tab-item">탭 3</div>
+            </div>
+
+            <div class="content-container">
+                <div class="content-item active">내용 1</div>
+                <div class="content-item">내용 2</div>
+                <div class="content-item">내용 3</div>
+            </div>
+
+            <div class="typing-container">
+                <span id="demo" class="typing-text"></span>
+                <span class="cursor">|</span>
+            </div>
+        </section>
+    </main>
+    <script>
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // 화면에 들어왔을 때 클래스 추가
+                    entry.target.classList.add('show');
+                } else {
+                    // 화면에서 나갔을 때 클래스 제거 (반복 작동의 핵심)
+                    entry.target.classList.remove('show');
+                }
+            });
+        }, {
+            // 요소가 10% 정도는 보여야 작동하게 설정 (더 자연스러움)
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.animate-me').forEach((el) => observer.observe(el));
+
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        const tabs = document.querySelectorAll('.tab-item');
+        const contents = document.querySelectorAll('.content-item');
+
+        tabs.forEach((tab, idx) => {
+            tab.addEventListener('click', () => {
+                contents.forEach(content => content.classList.remove('active'));
+                tabs.forEach(t => t.classList.remove('active'));
+                contents[idx].classList.add('active');
+                tab.classList.add('active');
+            });
+        });
+
+        const targetText = "Creative Front-end Developer";
+        const demoElement = document.getElementById("demo");
+        const cursorElement = document.querySelector(".cursor"); // 커서 요소 선택
+
+        let i = 0;
+        let timer = null;
+        let isTyping = false;
+
+        function typeWriter() {
+            if (i < targetText.length) {
+                isTyping = true;
+                cursorElement.classList.remove("hidden"); // 타이핑 시작 시 커서 노출
+                demoElement.innerHTML += targetText.charAt(i);
+                i++;
+                timer = setTimeout(typeWriter, 100);
+            } else {
+                // [중요] 타이핑이 끝나면 커서를 숨김
+                isTyping = false;
+                cursorElement.classList.add("hidden");
+            }
+        }
+
+        const observer2 = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (!isTyping && i === 0) {
+                        typeWriter();
+                    }
+                } else {
+                    // 화면에서 벗어나면 모든 상태 초기화
+                    clearTimeout(timer);
+                    isTyping = false;
+                    i = 0;
+                    demoElement.innerHTML = "";
+                    cursorElement.classList.remove("hidden"); // 다음 실행을 위해 커서 복구
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer2.observe(document.querySelector('.typing-container'));
+    </script>
+</body>
+
+</html>
